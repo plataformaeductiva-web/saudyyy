@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Carta de Amor 💌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin:0;
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg,#ffd6e8,#ffffff);
+      font-family:'Poppins',sans-serif;
+      overflow:hidden;
+    }
+    .wrap {
+      backdrop-filter: blur(16px);
+      background:rgba(255,255,255,0.25);
+      border-radius:30px;
+      padding:45px 35px;
+      text-align:center;
+      max-width:500px;
+      width:90%;
+      box-shadow:0 10px 50px rgba(0,0,0,0.15);
+      border:1px solid rgba(255,255,255,0.3);
+      position:relative;
+      z-index:1;
+      animation: fadeIn 1.5s ease;
+    }
+    @keyframes fadeIn {
+      from {opacity:0; transform:scale(0.9);}
+      to {opacity:1; transform:scale(1);}
+    }
+    h1 {
+      margin-bottom:20px;
+      color:#c2185b;
+      font-family:'Dancing Script',cursive;
+      font-size:2.4rem;
+    }
+    input {
+      padding:12px;
+      border:2px solid #c2185b;
+      border-radius:14px;
+      font-size:20px;
+      width:120px;
+      text-align:center;
+      background:rgba(255,255,255,0.7);
+      transition:0.3s;
+      color:#c2185b;
+    }
+    input:focus {
+      outline:none;
+      box-shadow:0 0 12px #f48fb1;
+    }
+    button {
+      margin-top:18px;
+      padding:13px 28px;
+      border:none;
+      border-radius:18px;
+      background:#c2185b;
+      color:white;
+      font-size:17px;
+      cursor:pointer;
+      transition:0.3s;
+      font-weight:500;
+    }
+    button:hover {
+      background:#a31545;
+      transform:scale(1.05);
+    }
+    .status {
+      margin-top:14px;
+      font-size:15px;
+      min-height:25px;
+      color:#c2185b;
+    }
+    .card-area {
+      margin-top:30px;
+      display:none;
+      flex-direction:column;
+      gap:20px;
+      animation: fadeInCard 1.3s ease forwards;
+    }
+    @keyframes fadeInCard {
+      from {opacity:0; transform:translateY(20px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+    .message {
+      font-size:23px;
+      color:#c2185b;
+      font-family:'Dancing Script',cursive;
+    }
+    .typing {
+      font-family:'Dancing Script',cursive;
+      font-size:25px;
+      color:#c2185b;
+      border-right:2px solid #c2185b;
+      white-space:nowrap;
+      overflow:hidden;
+      margin:0 auto;
+      width:0;
+      animation: typing 5s steps(40,end) forwards, blink 1s step-end infinite;
+    }
+    @keyframes typing {
+      from{width:0}
+      to{width:100%}
+    }
+    @keyframes blink {
+      50%{border-color:transparent}
+    }
+    .shake { animation: shake 0.4s; }
+    @keyframes shake {
+      0%,100%{transform:translateX(0);}
+      25%{transform:translateX(-6px);}
+      75%{transform:translateX(6px);}
+    }
+    .heart {
+      position:absolute;
+      animation: floatUp 8s linear infinite;
+      z-index:0;
+      opacity:0.7;
+      color:#f48fb1;
+    }
+    @keyframes floatUp {
+      from {transform:translateY(100vh) scale(1); opacity:1;}
+      to {transform:translateY(-10vh) scale(0.5); opacity:0;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>💖 Tu carta de hoy💖</h1>
+    <input id="pin" type="password" placeholder="----" />
+    <br>
+    <button id="unlockBtn">Desbloquear</button>
+    <div class="status" id="status"></div>
+
+    <div class="card-area" id="cardArea">
+      <div class="message">✨ Aquí está tu carta de hoy ✨</div>
+      <div class="typing" id="extraMsg">Eres mi alegría, mi inspiración y mi amor eterno 💕</div>
+      <a id="downloadBtn" href="saudy.pdf" download>
+        <button>📄 Descargar mi carta</button>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const CORRECT_PIN = "0331";
+    const pinInput = document.getElementById('pin');
+    const unlockBtn = document.getElementById('unlockBtn');
+    const status = document.getElementById('status');
+    const cardArea = document.getElementById('cardArea');
+
+    function unlockUI() {
+      cardArea.style.display = "flex";
+      status.textContent = "💗 PIN correcto 💗";
+    }
+    function failUI() {
+      status.textContent = "⚠️ Pin incorrecto, intenta de nuevo";
+      pinInput.classList.add('shake');
+      setTimeout(()=>pinInput.classList.remove('shake'),400);
+      pinInput.value="";
+      pinInput.focus();
+    }
+    unlockBtn.addEventListener('click', () => {
+      const pin = pinInput.value.trim();
+      if (pin === CORRECT_PIN) unlockUI();
+      else failUI();
+    });
+    pinInput.addEventListener('keydown', e=>{
+      if(e.key==="Enter") unlockBtn.click();
+    });
+
+    function createHeart(){
+      const heart=document.createElement("div");
+      heart.className="heart";
+      heart.textContent="❤";
+      heart.style.left=Math.random()*100+"vw";
+      heart.style.fontSize=(Math.random()*26+18)+"px";
+      heart.style.animationDuration=(Math.random()*4+4)+"s";
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(),8000);
+    }
+    setInterval(createHeart,700);
+  </script>
+</body>
+</html>
